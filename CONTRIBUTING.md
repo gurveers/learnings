@@ -114,6 +114,7 @@ before the first commit on a new machine.
   passes.
 - `/shape` check script changed → `bash templates/.claude/skills/shape/check-project.test.sh` passes.
 - CI bar check changed → `bash templates/.github/scripts/check-bar.test.sh` passes.
+- Scan script changed → `bash templates/.github/scripts/scan.test.sh` passes.
 - pre-push hook changed → `bash templates/.githooks/pre-push.test.sh` passes.
 - `templates/.claude/settings.json` changed → `jq . templates/.claude/settings.json`
   parses.

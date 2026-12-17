@@ -37,8 +37,14 @@ How code in this project is written. Loaded automatically from `.claude/rules/`.
 
 ## Testing
 - **Stack:** JUnit4, Compose testing APIs, Robolectric for UI tests without a device, Compose Preview Screenshot Testing, Turbine for `Flow`s.
+- **Screenshot variants.** Each screen has previews for: normal, 200% font size, dark theme, the smallest phone width, and a tablet.
+- **Accessibility:** `roborazzi-accessibility-check` on each screen's test, at `CheckLevel.Warning`. It's used only for accessibility, not for screenshots. Not Compose's `enableAccessibilityChecks()`: that doesn't support Robolectric, so it can pass a bad screen. One deliberately bad screen must always fail, to prove the check still works.
 - **Fakes first.** A fake repository has behaviour (write, then read back; its `Flow` emits again), so the test checks the outcome. A mock only checks that a call happened. MockK only when a fake isn't possible.
 - **Tests come from the spec.** Each acceptance criterion becomes a test, written and seen failing before the code. Expected values come from the spec, never recomputed the way the code computes them.
+
+## Dependencies
+- **Locked.** The app module uses Gradle dependency locking; commit `app/gradle.lockfile` with the change that altered it. The library scan reads it.
+- **No new library without approval.** It makes the ticket careful.
 
 ## Specs
 - Acceptance criteria (on each ticket) for any UI change say **what the screen should show**: content, state, and the empty, loading and error cases. `/verify` takes a screenshot; this is what it checks against.

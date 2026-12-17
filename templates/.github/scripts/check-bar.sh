@@ -26,8 +26,12 @@ section "Test files deleted:" "$(git diff --name-only --diff-filter=D "$range" -
 section "Assertions removed from tests:" "$(git diff -U0 "$range" -- "${TESTS[@]}" |
   grep '^-[^-]' | grep -E '\bassert[A-Za-z]*\(|\.(isEqualTo|isTrue|isFalse|assertExists|assertDoesNotExist|assertIs[A-Za-z]*)\(' | cut -c2-)"
 
-section "Lint baseline, lint or ktlint config, or CI changed:" "$(git diff --name-only "$range" -- \
-  '*lint-baseline.xml' '*lint.xml' '*.editorconfig' '.github/workflows/*' '.github/scripts/*')"
+section "Accessibility findings suppressed:" "$(git diff -U0 "$range" -- "${TESTS[@]}" |
+  grep '^+[^+]' | grep -E 'suppressions *=|CheckLevel\.LogOnly' | cut -c2-)"
+
+section "Lint baseline, lint, ktlint or scanner config, or CI changed:" "$(git diff --name-only "$range" -- \
+  '*lint-baseline.xml' '*lint.xml' '*.editorconfig' '*osv-scanner.toml' '.github/betterleaks-ignore' \
+  '.github/workflows/*' '.github/scripts/*')"
 
 # New reference images are new tests; changed or deleted ones were re-recorded.
 section "Screenshot references re-recorded or deleted:" "$(git diff --name-only --diff-filter=MD "$range" -- \

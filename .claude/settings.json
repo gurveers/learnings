@@ -2,6 +2,14 @@
   "permissions": {
     "deny": [
       "Bash(gh pr merge*)",
+      "Bash(gh pr -R* merge*)",
+      "Bash(gh pr --repo* merge*)",
+      "Bash(gh -R* merge*)",
+      "Bash(gh --repo* merge*)",
+      "Bash(gh api *merge*)",
+      "Bash(gh api *Merge*)",
+      "Bash(gh workflow *run*)",
+      "Bash(gh api *dispatches*)",
       "Bash(gh issue delete*)",
       "Bash(git branch -D*)",
       "Bash(git push --force*)",
