@@ -33,7 +33,14 @@ Cite the specific convention.
   cancellation
 - One-shot events modelled as state (fires again on recomposition)
 
-**3. Test gaps** — new business logic in a UseCase with no unit test is worth flagging.
+**3. Checklist rows no tool can prove.** Read
+`~/.claude/skills/shape/checklist/every-change.md` and check the ones that
+need judgement: personal data in logs or analytics (65), permissions the app
+doesn't need (66), tests that can't fail (97), tests that only check a call
+was made (98), and an app-wide decision with no record (100). Don't repeat
+rows a tool already checks.
+
+**4. Test gaps** — new business logic in a UseCase with no unit test is worth flagging.
 Compose UI without a test is usually not, unless the screen has real logic.
 
 ## What NOT to flag
@@ -50,6 +57,9 @@ For each finding: `file:line`, a one-sentence statement of the problem, and **wh
 matters at runtime** — the concrete failure (leaked activity, dropped event on rotation,
 jank on scroll), not "violates convention". A finding without a runtime consequence is
 usually not worth reporting.
+
+Say which rows or conventions were broken or unclear. Don't write that best
+practices were "met": list the problems, or say there are none.
 
 Order by severity: crashes and leaks first, then correctness, then structure.
 

@@ -37,8 +37,16 @@ Read the spec, the app's `CLAUDE.md` and `.claude/rules/`, and the code.
 - **Prefactoring comes first**, as its own slice, when it makes the rest
   easier.
 - **Every behaviour rule, screen state and edge case in the spec is
-  covered by exactly one slice.** List any that aren't, and fix that
-  before going on.
+  covered by exactly one slice** (checklist rules can repeat, see below).
+  List any that aren't, and fix that before going on.
+- **Slices come only from what the user can do.** A rule marked
+  `(checklist N)` adds a criterion to the slice it belongs to. It never
+  becomes a slice, and never a reason to split one. If a checklist rule fits
+  several slices, such as rotation on two screens, each gets its own
+  criterion.
+- **Mark each slice normal or careful.** Careful is anything that touches
+  saved data or migrations, permissions or security, sign-in or payments, a
+  new library, or the app's structure.
 - **Blocked by:** only the slices that genuinely have to land first.
 
 **Slice 0, the foundation.** If the app has no `build-logic/` and no issue
@@ -46,8 +54,11 @@ labelled `foundation` exists (open or closed), add slice 0 first, blocking
 every other slice: version catalog and convention plugins
 (`android-gradle-logic`), the test stack from `.claude/rules/android.md`
 (Google's `testing-setup`), the ktlint Gradle plugin, a Gradle toolchain
-JDK, one example unit test and one screenshot test, and CI passing for the
-first time (fix its task names if needed). Its choices are the app's first
+JDK, dependency locking for the app module (`app/gradle.lockfile`, which the
+library scan reads), one example unit test, one screenshot test in each
+variant from `.claude/rules/android.md`, one accessibility test plus **one
+deliberately bad screen that must fail it**, and CI passing for the first
+time (fix its task names if needed). Its choices are the app's first
 decision records.
 
 ## 3. Agree the breakdown
@@ -60,15 +71,20 @@ anything should be merged or split. Repeat until the user approves.
 ## 4. Write each ticket
 
 ```
+Size: normal | careful
+
 ## Spec
 <link to the spec on main> · covers <R1, R3, §3 Edit screen, §4 reboot>
 
-## What to build
+## What it does
 <the behaviour, from the user's side; no file paths or code>
+
+## What it doesn't do
 
 ## Acceptance criteria
 - [ ] <one checkable statement> (<R# or §#>)
 - [ ] <for UI: what the screen shows, including empty, loading, error> (§3)
+- [ ] <from a checklist rule> (R7, checklist 10)
 ```
 
 Criteria come from the spec; nothing new is decided here. If a criterion

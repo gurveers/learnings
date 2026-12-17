@@ -23,6 +23,21 @@ jobs:
           fetch-depth: 0
       - run: bash .github/scripts/check-bar.sh "origin/${{ github.base_ref }}"
 
+  scan:
+    # Leaked secrets, and known vulnerabilities in the libraries that ship.
+    # The same script runs locally in /verify.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # secrets hide in old commits too
+      - run: |
+          pipx install betterleaks-cli==2.0.2
+          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - run: bash .github/scripts/scan.sh
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -33,7 +48,8 @@ jobs:
           distribution: temurin
           java-version: 21 # match the Gradle toolchain version
       - uses: gradle/actions/setup-gradle@v4
-      # Same checks as /verify, plus screenshot tests. Task names depend on
+      # Same checks as /verify, plus screenshot tests. The unit tests include
+      # the accessibility checks. Task names depend on
       # the project's setup (ktlint plugin; screenshot plugin vs AGP test suites).
       - run: ./gradlew ktlintCheck lintDebug testDebugUnitTest validateDebugScreenshotTest assembleDebug --continue
       - if: failure()

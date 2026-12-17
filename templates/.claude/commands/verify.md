@@ -23,6 +23,12 @@ Run from the Gradle root, stopping at the first failure:
 2. `./gradlew lintDebug`
 3. `./gradlew testDebugUnitTest`
 4. `./gradlew assembleDebug`
+5. `.github/scripts/scan.sh`: leaked secrets, and known vulnerabilities in
+   the libraries that ship. It scans commits, so commit first. Exit 2 means a
+   scan couldn't run: report it as skipped, never as passed. CI runs it too.
+
+The unit tests include the accessibility checks (contrast, touch targets,
+missing labels).
 
 ## 3. Visual verification — only if UI code changed
 
@@ -32,7 +38,10 @@ If the diff touches `@Composable` functions, screens, themes or layouts:
 2. `android run` to build, install and launch
 3. `android screen` to capture a screenshot
 4. **Read the screenshot** and describe what's actually rendered
-5. `android layout` and check the hierarchy matches the acceptance criteria
+5. If text or layout changed, repeat at 200% font size
+   (`adb shell settings put system font_scale 2.0`, then back to `1.0`) and
+   look for text that's cut off or pushed off screen
+6. `android layout` and check the hierarchy matches the acceptance criteria
    (or, with no issue, the intent of the change)
 
 State plainly whether the UI looks correct, wrong, or unverifiable. A build
@@ -52,7 +61,14 @@ for a criterion unless a test checks that criterion. **Unverifiable** needs a
 reason (for example, needs a real network error, or no emulator available).
 It doesn't block; it goes in the PR's **Not verified** line.
 
-## 5. Report
+## 5. Every-change rows
+
+Read `~/.claude/skills/shape/checklist/every-change.md`. For each row that
+applies to this diff, name what covers it: a check above, CI, or a reviewer.
+List only the rows that failed or that nothing covered. Rows 12, 13 and 30
+need a person, once, when the feature is finished: don't claim them.
+
+## 6. Report
 
 Lead with failures. For each check state: ran / passed / failed / skipped, and
 for skipped, why. Finish with a one-line verdict on whether this is safe to

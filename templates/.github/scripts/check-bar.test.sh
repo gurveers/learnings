@@ -39,6 +39,10 @@ check "lint baseline grew"        fail "lint-baseline.xml" "echo '<issue/>' >> a
 check ".editorconfig changed"     fail ".editorconfig"    "echo 'ktlint_standard_no-wildcard-imports = disabled' >> .editorconfig"
 check "workflow edited"           fail "ci.yml"           "echo '# x' >> .github/workflows/ci.yml"
 check "reference re-recorded"     fail "Home.png"         "echo new > app/src/debug/screenshotTest/reference/Home.png"
+check "vulnerability ignored"     fail "osv-scanner.toml" "echo '[[IgnoredVulns]]' > osv-scanner.toml"
+check "secret ignored"            fail "betterleaks-ignore" "echo abc > .github/betterleaks-ignore"
+check "accessibility suppressed"  fail "suppressions ="   "echo 'val o = Checker(suppressions = matchesElements(withTestTag(\"x\")))' > app/src/test/kotlin/A11yTest.kt"
+check "accessibility only logged" fail "LogOnly"          "echo 'val l = CheckLevel.LogOnly' > app/src/test/kotlin/A11yTest.kt"
 out=$(bash "$SCRIPT" no-such-ref 2>&1); rc=$?
 if [ $rc -eq 2 ] && printf '%s' "$out" | grep -q "unknown base ref"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: unknown base ref (rc $rc)"; fi
 

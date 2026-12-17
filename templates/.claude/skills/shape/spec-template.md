@@ -1,6 +1,7 @@
 # Spec: <feature>
 
 Status: draft | final
+Size: normal | careful
 Date: <yyyy-mm-dd>
 
 <!-- Written by /shape. Every section is filled before the spec is final.
@@ -13,7 +14,8 @@ Date: <yyyy-mm-dd>
 
 ## 2. Behaviour rules
 <!-- Numbered, each one testable. Later, tickets' acceptance criteria
-     point to these numbers.
+     point to these numbers. Rules that come from the checklist end in
+     its number: (checklist 10).
      R1 …
      R2 … -->
 

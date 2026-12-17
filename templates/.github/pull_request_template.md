@@ -9,6 +9,9 @@ Body sections are adapted from `pr` (mattpocock/skills, MIT), which credits
 
 Closes #
 
+## Changed from the plan
+<!-- Anything that differs from the approved plan, and why. "Nothing" if so. -->
+
 ## Summary
 <!-- The smallest picture that makes the point: a call tree, component tree,
      or file tree, as a `diff` when it shows what changed. Prose kept short. -->
@@ -20,8 +23,22 @@ Closes #
 | Criterion | Evidence | Result |
 |---|---|---|
 
+**Screens:** <!-- a screenshot of each changed screen, with its empty, loading and error states -->
+**Every-change rows:** <!-- any that failed or that nothing covered -->
+
+## Data and security
+**Data model:** <!-- before and after, or "unchanged" -->
+**Security:** <!-- new permissions, anything newly stored, logged or sent, or "unchanged" -->
+
+## Not done
+**Left for another ticket:** <!-- with its number -->
+**Stuck:** <!-- if anything is here, the PR isn't ready -->
+
 ## Not verified
 <!-- Unverifiable criteria and skipped checks, each with the reason. "None" if none. -->
+
+## Decided without asking
+<!-- Should be "Nothing". List every choice the ticket and plan didn't cover. -->
 
 ## Merge danger
 **Door:** two-way <!-- or one-way: can't be undone by reverting -->
