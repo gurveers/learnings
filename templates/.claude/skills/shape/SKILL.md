@@ -174,9 +174,14 @@ Size: normal | careful
 ## What it doesn't do
 
 ## Acceptance criteria
-- [ ] <one checkable statement>
-- [ ] <one checkable statement> (checklist <number>)
+- [ ] AC1: <one checkable statement>
+- [ ] AC2: <one checkable statement> (checklist <number>)
+- [ ] AC3: <only a person can judge it> (by hand)
 ```
+
+Numbers are for good: a test names the criterion it proves, and CI checks
+each one has a test. Use `(by hand)` only when no test or screenshot test
+could prove it, and point those out when you show the ticket.
 
 Then stop: `/build` is next. If the app has no `build-logic/` and no issue
 labelled `foundation`, say that slice 0 has to be built first, and that

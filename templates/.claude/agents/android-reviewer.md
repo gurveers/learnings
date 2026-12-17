@@ -40,7 +40,10 @@ doesn't need (66), tests that can't fail (97), tests that only check a call
 was made (98), and an app-wide decision with no record (100). Don't repeat
 rows a tool already checks.
 
-**4. Test gaps** — new business logic in a UseCase with no unit test is worth flagging.
+**4. Tags that don't hold up.** Tests carry `// proves #<ticket> AC<n>`. Flag
+any whose test would still pass with that criterion broken.
+
+**5. Test gaps** — new business logic in a UseCase with no unit test is worth flagging.
 Compose UI without a test is usually not, unless the screen has real logic.
 
 ## What NOT to flag
