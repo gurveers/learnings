@@ -1,6 +1,6 @@
 # Workflow v1: agentic Android, one developer
 
-> **Status: assembled, not yet run.** Each piece was chosen by reading the
+> **Status: assembled. An earlier `/shape` was run once, in October 2026; this version and the rest haven't been run.** Each piece was chosen by reading the
 > candidates' actual files and comparing them ([the catalog](docs/workflow-candidates.md),
 > [the decisions](docs/decisions.md)), October 2026. The hooks, the deny rules
 > and the CI bar check are tested; the rest is designed. It will be tried on a
@@ -14,7 +14,7 @@ an existing skill taken as is, an existing one adapted, or my own.
 ## Two phases, with tickets in between
 
 ```
-PHASE 1: SHAPE    you + agent, one session per feature        (written, not yet run)
+PHASE 1: SHAPE    you + agent, one session per feature        (an earlier version run once)
   /shape <idea>  [+ screenshots, documents, links]
    1. Ready? ──► is the app repo set up? If not, /setup-project, then check again
    2. Size it ─► normal or careful; one slice or several
@@ -57,7 +57,9 @@ states, edge cases, data, feasibility, decisions, testing, out of scope,
 open questions). Behaviour rules replace user stories: each is one
 testable statement that tickets can point to later.
 
-The talk follows five rules:
+Once the scope is agreed, `/shape` shows its plan and then says where you are
+at each step: five parts for a spec, three for one ticket. The talk follows
+five rules:
 1. One question at a time, in the owner's own words first.
 2. Look facts up rather than asking: the app's code, Android docs, Play
    policy. Research runs in a subagent.

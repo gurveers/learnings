@@ -33,9 +33,12 @@ Never write anything about the app into the workflow repo: it's public.
 
 ## 2. Size it
 
-Ask what the user can do afterwards and what's out of scope, play both
-back, and go on only after an explicit "yes" ("sounds good" isn't one: ask
-what they'd change). Then propose both of these and let the user correct them:
+Open with one line, so the user knows what's coming: "First I'll work out
+how big this is, then I'll show you the plan."
+
+Ask what the user can do afterwards and what's out of scope, play both back,
+and go on only after an explicit "yes" ("sounds good" isn't one: ask what
+they'd change). Then propose both of these and let the user correct them:
 
 - **Normal or careful.** Careful is anything that touches saved data or
   migrations, permissions or security, sign-in or payments, a new library,
@@ -52,6 +55,39 @@ the user before the first feature, and put the answers in the app's
 
 For a spec, fill every section of the template. For one ticket, talk only
 until its criteria are clear.
+
+**Show the plan first**, before any more questions, so the user knows
+what's coming and how to answer. Keep it short. For a spec:
+
+```
+Scope is agreed. Here's how the rest will go:
+1. Behaviour (§2-4): the rules, each screen and its states, edge cases,
+   and the checklist rows that fit. Mostly your answers.
+2. Data and feasibility (§5-6): mostly my research; you choose where
+   there's a real trade-off.
+3. Decisions and testing (§7-8): what we chose and why; where it's tested.
+4. Check: a fresh agent looks for gaps, and you settle what it finds.
+5. Write: PR or local, your call.
+One question at a time. Real choices come as 2-3 options with my
+recommendation; small details get a default you can overrule.
+Say if you want to skip ahead or go back.
+```
+
+For one ticket:
+
+```
+Scope is agreed, and it fits in one ticket. What's left:
+1. Criteria: what it does, plus the checklist rows that fit.
+2. Check: a fresh agent looks for gaps.
+3. Ticket: you approve the text, then I create it.
+```
+
+Adjust it to the inputs: say which parts they already answer ("your
+screenshots cover most of 1; I'll confirm, not ask"). Don't promise a number
+of questions. **Signpost** each move to the next part in one line: what's
+settled, what's next, and where that is in the plan ("Behaviour agreed. Part
+2 of 5, data: first what gets saved."). If the user jumps around, follow them
+and say which parts are still open.
 
 **Pick the checklist rows.** Read [checklist/feature.md](checklist/feature.md)
 and keep the rows whose "Applies when" fits. Show the list, with the ones you
