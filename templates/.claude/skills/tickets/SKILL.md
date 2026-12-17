@@ -47,6 +47,12 @@ Read the spec, the app's `CLAUDE.md` and `.claude/rules/`, and the code.
 - **Mark each slice normal or careful.** Careful is anything that touches
   saved data or migrations, permissions or security, sign-in or payments, a
   new library, or the app's structure.
+- **The way in lands last.** When a feature takes several slices, the button,
+  menu item or link that opens it goes in the final slice, blocked by the
+  others, so `main` can be released at any point. Until then the new screens
+  are opened from an entry in `src/debug`, which never ships. This is for a
+  new feature with one way in. A change to a screen people already use can't
+  hide, so each of its slices has to be good enough to release by itself.
 - **Blocked by:** only the slices that genuinely have to land first.
 
 **Slice 0, the foundation.** If the app has no `build-logic/` and no issue
@@ -82,10 +88,16 @@ Size: normal | careful
 ## What it doesn't do
 
 ## Acceptance criteria
-- [ ] <one checkable statement> (<R# or §#>)
-- [ ] <for UI: what the screen shows, including empty, loading, error> (§3)
-- [ ] <from a checklist rule> (R7, checklist 10)
+- [ ] AC1: <one checkable statement> (<R# or §#>)
+- [ ] AC2: <for UI: what the screen shows, including empty, loading, error> (§3)
+- [ ] AC3: <from a checklist rule> (R7, checklist 10)
+- [ ] AC4: <only a person can judge it> (by hand)
 ```
+
+**Numbers are for good.** A test names the criterion it proves, and CI checks
+each one has a test, so never renumber: a new criterion takes the next free
+number. Mark one `(by hand)` only when no test or screenshot test could
+prove it, and point those out to the user when they approve the ticket.
 
 Criteria come from the spec; nothing new is decided here. If a criterion
 needs a decision the spec doesn't have, it goes to the user in step 5.

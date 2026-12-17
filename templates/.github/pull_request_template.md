@@ -23,6 +23,7 @@ Closes #
 | Criterion | Evidence | Result |
 |---|---|---|
 
+**By hand:** <!-- criteria only you can check, from check-criteria.sh, or "none" -->
 **Screens:** <!-- a screenshot of each changed screen, with its empty, loading and error states -->
 **Every-change rows:** <!-- any that failed or that nothing covered -->
 

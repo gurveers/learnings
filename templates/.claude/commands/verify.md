@@ -56,6 +56,12 @@ For each criterion, one row:
 |---|---|---|
 | <as written in the issue> | <test name, or "screenshot"> | met / not met / unverifiable |
 
+First run `.github/scripts/check-criteria.sh --issue <number>`. It lists the
+criteria with a tagged test, the ones with none, and the ones marked
+`(by hand)`. Exit 1 is a failure; exit 2 means it couldn't check, so report
+that as skipped. It only proves a test exists, so for each tagged test, read
+it and say whether it would fail if the criterion were broken.
+
 Evidence is something you ran in this session. Tests passing is not evidence
 for a criterion unless a test checks that criterion. **Unverifiable** needs a
 reason (for example, needs a real network error, or no emulator available).

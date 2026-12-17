@@ -25,7 +25,7 @@ make_ready() {
     touch settings.gradle.kts
     mkdir -p .githooks .github/workflows .github/scripts .claude/rules docs/specs docs/adr
     printf '#!/bin/sh\nexit 0\n' > .githooks/pre-push; chmod +x .githooks/pre-push
-    touch .github/workflows/ci.yml .github/scripts/check-bar.sh .github/scripts/scan.sh .github/pull_request_template.md .claude/rules/android.md docs/specs/.keep docs/adr/.keep
+    touch .github/workflows/ci.yml .github/scripts/check-bar.sh .github/scripts/scan.sh .github/scripts/check-criteria.sh .github/pull_request_template.md .claude/rules/android.md docs/specs/.keep docs/adr/.keep
     echo "# Habits: a habit tracker for me" > CLAUDE.md
     git add -A; git commit -qm init
     git remote add origin "$d.remote.git"; git push -q origin main
@@ -52,6 +52,7 @@ check "pre-push missing"      1 "❌ push guard on"                 "rm .githook
 check "rules file missing"    1 ".claude/rules/android.md"        "rm .claude/rules/android.md"
 check "CI missing"            1 ".github/workflows/ci.yml"        "rm .github/workflows/ci.yml"
 check "scan script missing"   1 ".github/scripts/scan.sh"          "rm .github/scripts/scan.sh"
+check "criteria script missing" 1 ".github/scripts/check-criteria.sh" "rm .github/scripts/check-criteria.sh"
 check "ADR folder missing"    1 "docs/adr"                        "rm -r docs/adr"
 check "CLAUDE.md placeholder" 1 "❌ CLAUDE.md written"             "echo 'TODO(owner): what the app is' >> CLAUDE.md"
 check "CLAUDE.md missing"     1 "❌ CLAUDE.md written"             "rm CLAUDE.md"

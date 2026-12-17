@@ -248,7 +248,7 @@ Allow the **safe, frequent** commands so Claude can build, test and inspect with
       {
         "matcher": "Read|Edit|Write|Grep|Bash",
         "hooks": [
-          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-secrets.sh\"" }
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-secrets.sh\" || exit 2" }
         ]
       }
     ]

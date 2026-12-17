@@ -160,6 +160,8 @@ it's an instruction, and a reviewer or I check it.
 | No secrets read or written | `PreToolUse` hook, fails closed without `jq` | 21/21 |
 | Kotlin formatted, only in repos that opt in | `PostToolUse` ktlint hook | 7/7 |
 | The bar isn't lowered to get to green | Bar check in CI | 17/17; CI not yet run |
+| Every criterion has a test | `check-criteria.sh`, in `/verify` and CI: tests carry `// proves #12 AC2`. It proves a test exists, not that it's good | 26/26 on fake tickets; not yet run on GitHub |
+| The secrets guard is really on | Its hook blocks if the script is missing, and a check at session start warns if it stops blocking | Yes, in Claude Code (working, missing and broken) |
 | No leaked secrets or vulnerable libraries | `scan.sh`, locally and in CI; a scan that can't run fails | 20/20 with fake scanners and the real Betterleaks; OSV-Scanner not yet run |
 | Contrast, touch targets, labels | `roborazzi-accessibility-check` in the unit tests, with one bad screen that must fail | Not yet run |
 | It builds and the tests pass on a clean machine | CI | Not yet run |
@@ -193,7 +195,7 @@ it's an instruction, and a reviewer or I check it.
 
 [`/setup-project`](templates/.claude/skills/setup-project/SKILL.md) runs these steps; it's written but hasn't run yet, so the list
 will be corrected when it does. Its readiness check,
-[`check-project.sh`](templates/.claude/skills/shape/check-project.sh), is tested (17/17).
+[`check-project.sh`](templates/.claude/skills/shape/check-project.sh), is tested (18/18).
 
 **Decided by you first:** the name, where it lives, and the
 `applicationId` (a one-way door: it can't change once the app is on Play).

@@ -10,6 +10,7 @@
 
       "Bash(./gradlew *)",
       "Bash(.github/scripts/scan.sh*)",
+      "Bash(.github/scripts/check-criteria.sh*)",
 
       "Bash(android run *)",
       "Bash(android screen *)",
@@ -60,11 +61,18 @@
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "printf '%s' '{\"tool_name\":\"Read\",\"tool_input\":{\"file_path\":\".env\"}}' | bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-secrets.sh\" 2>/dev/null | grep -q '\"deny\"' || echo '{\"systemMessage\":\"SECRETS GUARD IS NOT WORKING: it did not block a test read of .env. Fix it before you carry on.\",\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"The secrets guard failed its check at the start of this session. Tell the user now, before anything else, and do no work until they have fixed it or told you to go on without it.\"}}'" }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Read|Edit|Write|Grep|Bash",
         "hooks": [
-          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-secrets.sh\"" }
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-secrets.sh\" || exit 2" }
         ]
       }
     ],

@@ -69,6 +69,20 @@ Write no code until the user approves the plan.
 
 For each acceptance criterion: write the test, run it, see it fail for the
 right reason, write the least code that passes it, and run it again.
+Say which criterion a test proves on a comment line right above it:
+
+```kotlin
+// proves #12 AC2
+@Test
+fun emptyNoteCannotBeSaved() { ... }
+```
+
+CI fails if a criterion has no such test. Only tag a test that would fail if
+the criterion were broken. Never edit the ticket's criteria or add
+`(by hand)` to one yourself: ask. If the ticket says the way in comes in a
+later slice, open the screen from an entry in `src/debug` and add nothing
+users can reach.
+
 Commit after each criterion goes green. Follow `.claude/rules/android.md`.
 
 Write each decision approved in the plan as

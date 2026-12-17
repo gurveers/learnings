@@ -23,6 +23,24 @@ jobs:
           fetch-depth: 0
       - run: bash .github/scripts/check-bar.sh "origin/${{ github.base_ref }}"
 
+  criteria:
+    # Every criterion in the ticket this PR closes has a test that says so.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash .github/scripts/check-criteria.sh --pr "$PR" --base "origin/$BASE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.base_ref }}
+
   scan:
     # Leaked secrets, and known vulnerabilities in the libraries that ship.
     # The same script runs locally in /verify.
